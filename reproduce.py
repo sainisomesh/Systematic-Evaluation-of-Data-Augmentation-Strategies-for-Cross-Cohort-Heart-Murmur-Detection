@@ -25,7 +25,7 @@ RUN_DIR = os.path.join(ROOT, "results_reproduced")
 VENV_DIR = os.path.join(ROOT, ".venv")
 PIPELINE = os.path.join(ROOT, "unified_murmur_pipeline.py")
 
-ZENODO_RECORD = None  # Set to the published CirCor-only Zenodo version.
+ZENODO_RECORD = "24699776"  # Published CirCor and ICBHI Zenodo version (doi:10.5281/zenodo.24699776).
 DB_NAME = "phases_circor.db"  # PhysioNet22 + Phase 1 + Phase 2; built by data_build/build_phases_db.py
 PUBLIC_DB = "circor.db"
 NOISE_ZIP = "ICBHI_noise.zip"
