@@ -205,8 +205,16 @@ def fetch_data(need_noise, need_phases):
         wav_count = sum(f.endswith(".wav") for f in os.listdir(noise_dir)) if os.path.isdir(noise_dir) else 0
         if wav_count != NOISE_FILES:
             noise_zip = os.path.join(DATA_DIR, NOISE_ZIP)
+            if not os.path.isfile(noise_zip) and ZENODO_RECORD:
+                remote = zenodo_files()
+                if NOISE_ZIP not in remote:
+                    fail(f"{NOISE_ZIP} is missing from the configured Zenodo record.")
+                url, size, md5 = remote[NOISE_ZIP]
+                if (size, md5) != FILES[NOISE_ZIP]:
+                    fail(f"Zenodo reports an unexpected checksum or size for {NOISE_ZIP}.")
+                download(url, noise_zip, size, md5)
             if not os.path.isfile(noise_zip):
-                fail(f"Place the {NOISE_FILES} source respiratory WAV files in {noise_dir} or supply {NOISE_ZIP} locally.")
+                fail(f"Place {NOISE_ZIP} from the Zenodo deposit in {DATA_DIR} or the {NOISE_FILES} respiratory WAV files in {noise_dir}.")
             if (os.path.getsize(noise_zip), md5sum(noise_zip)) != FILES[NOISE_ZIP]:
                 fail(f"{NOISE_ZIP} does not match the pinned size and checksum.")
             with zipfile.ZipFile(noise_zip) as zf:

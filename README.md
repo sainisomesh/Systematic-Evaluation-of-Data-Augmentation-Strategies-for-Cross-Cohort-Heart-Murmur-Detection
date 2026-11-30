@@ -10,9 +10,9 @@ Use CPython 3.12–3.14. The launcher installs the pinned environment and downlo
 ./run.sh --demo
 ```
 
-The demo runs on synthetic data. For the CirCor workflow, create `data/`, put the public `circor.db` there, and run `./run.sh --check`. To retrain, put the 174 ICBHI respiratory WAVs in `data/ICBHI_noise/` or supply the matching `data/ICBHI_noise.zip`, then run `./run.sh --train` on an NVIDIA GPU. [CirCor v1.0.3](https://doi.org/10.13026/tshs-mw03) · [ICBHI respiratory sounds](https://bhichallenge.med.auth.gr/ICBHI_2017_Challenge)
+The demo runs on synthetic data. For the CirCor workflow, create `data/`, put the public `circor.db` there, and run `./run.sh --check`. To retrain, run `./run.sh --train` on an NVIDIA GPU. The launcher downloads and verifies `ICBHI_noise.zip` (the 174 ICBHI respiratory WAVs) from the Zenodo record, or you can place the zip or the WAVs in `data/` yourself. [CirCor v1.0.3](https://doi.org/10.13026/tshs-mw03) · [ICBHI respiratory sounds](https://bhichallenge.med.auth.gr/ICBHI_2017_Challenge)
 
-The planned Zenodo deposit covers the public CirCor subset. Five internal WAV copies differed from the published files. The deposit uses the official copies and preserves the study split and labels. Exact retraining parity remains unverified.
+The Zenodo deposit covers the public CirCor subset and the ICBHI noise recordings. Five internal WAV copies differed from the published files. The deposit uses the official copies and preserves the study split and labels. Exact retraining parity remains unverified.
 
 ## Paper results
 
