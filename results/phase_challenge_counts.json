@@ -1,0 +1,14 @@
+{
+  "80_cmp_cued_acoustics": {
+    "phase_1_edge_zeros_trimmed": 13,
+    "phase_2_edge_zeros_trimmed": 6624,
+    "phase_2_recordings_excluded": 10,
+    "phase_patients_scored": 2275
+  },
+  "81_cmp_heartech": {
+    "phase_1_edge_zeros_trimmed": 13,
+    "phase_2_edge_zeros_trimmed": 6624,
+    "phase_2_recordings_excluded": 0,
+    "phase_patients_scored": 2275
+  }
+}

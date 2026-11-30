@@ -1,0 +1,85 @@
+experiment,name,id,phase,site,standard,n_pos,n_neg,auroc,lo,hi,reliable
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 1,all sites,triage,149,74,0.7513150734627244,0.685353587791968,0.8118956821132453,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 1,WC2023,triage,143,62,0.7399052560342883,0.6687348361779785,0.8074906028368795,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 1,WVU,triage,6,12,0.7777777777777778,0.47692307692307695,1.0,False
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 2,all sites,triage,467,1518,0.523106730652583,0.488178980063824,0.5554468930216383,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 2,OAUTH,triage,358,1225,0.528707102952913,0.4914352914371034,0.5672578110593112,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 2,KARDIOZENTRUM,triage,109,293,0.5140432726931146,0.45198164072470093,0.5767805755387918,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 1,all sites,echo,54,21,0.5432098765432098,0.4029761904761905,0.6863829080276448,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 1,WC2023,echo,48,15,0.5597222222222222,0.39705882352941174,0.7194156323877069,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 1,WVU,echo,6,6,0.4444444444444444,0.07407407407407407,0.8333333333333334,False
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 2,all sites,echo,161,33,0.7088274044795784,0.6256999508267257,0.7867961927073372,True
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 2,OAUTH,echo,100,5,0.732,0.5181851311953353,0.9102516835016836,False
+00_dryrun_audioset_zeroshot,"AudioSet zero-shot, raw audio",00,Phase 2,KARDIOZENTRUM,echo,61,28,0.639344262295082,0.5279442862671384,0.7513938292581229,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 1,all sites,triage,149,74,0.8285869762379829,0.7700370509322222,0.8793713286117845,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 1,WC2023,triage,143,62,0.8300248138957816,0.7676106365766712,0.889002926650814,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 1,WVU,triage,6,12,0.8472222222222222,0.6153846153846154,1.0,False
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 2,all sites,triage,467,1518,0.7174971011671505,0.6911026595815517,0.7439259290706137,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 2,OAUTH,triage,358,1225,0.7105461178884962,0.6817726847622505,0.7405684267580409,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 2,KARDIOZENTRUM,triage,109,293,0.769734164135642,0.714361002447982,0.8206798890205654,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 1,all sites,echo,54,21,0.7116402116402116,0.5888614827201784,0.8284844054580895,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 1,WC2023,echo,48,15,0.7138888888888889,0.5692128279883382,0.8409140604293666,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 1,WVU,echo,6,6,0.5555555555555556,0.1658854166666667,0.8897222222222226,False
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 2,all sites,echo,161,33,0.7784679089026915,0.7097637869376999,0.8411185438125093,True
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 2,OAUTH,echo,100,5,0.846,0.7135922330097088,0.9548176470588237,False
+02_prod_processing_trainer_unfrozen,Full fine-tuning (baseline),02,Phase 2,KARDIOZENTRUM,echo,61,28,0.7412177985948478,0.6341918569935812,0.8375080503512881,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 1,all sites,triage,149,74,0.8555233085434427,0.8039729049514542,0.9017233434274153,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 1,WC2023,triage,143,62,0.8607038123167156,0.8100538915625353,0.9092585092638852,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 1,WVU,triage,6,12,0.8333333333333334,0.6,1.0,False
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 2,all sites,triage,467,1518,0.8010568396938381,0.7781279932201327,0.8233799378190036,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 2,OAUTH,triage,358,1225,0.8232060198381028,0.797950859217344,0.8472890672355714,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 2,KARDIOZENTRUM,triage,109,293,0.709553182828694,0.6503717593748164,0.7670906509679074,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 1,all sites,echo,54,21,0.6216931216931217,0.49110866013071897,0.7469156978590941,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 1,WC2023,echo,48,15,0.6694444444444444,0.5143509021842355,0.7993530745631584,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 1,WVU,echo,6,6,0.2777777777777778,0.0,0.6666666666666666,False
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 2,all sites,echo,161,33,0.8001129305477132,0.7319076074787281,0.8639414192136573,True
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 2,OAUTH,echo,100,5,0.84,0.72215,0.950652785866822,False
+39_prod_hpss_focal,HPSS-EQ + focal loss,39,Phase 2,KARDIOZENTRUM,echo,61,28,0.7324355971896955,0.6281309509250685,0.8317734450278251,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 1,all sites,triage,149,74,0.8544349718846364,0.8027390408513279,0.900095930574597,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 1,WC2023,triage,143,62,0.8521317392285134,0.7968922256515463,0.9017576010337245,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 1,WVU,triage,6,12,0.7916666666666666,0.5355952380952381,0.9846153846153847,False
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 2,all sites,triage,467,1518,0.777148169150776,0.7522564763630091,0.8014300440926552,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 2,OAUTH,triage,358,1225,0.8105575190970243,0.7835605156306124,0.836584178529936,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 2,KARDIOZENTRUM,triage,109,293,0.6226007452171463,0.5547331609896698,0.6888722001433618,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 1,all sites,echo,54,21,0.7195767195767195,0.5867360233918129,0.8350970017636684,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 1,WC2023,echo,48,15,0.7263888888888889,0.5826967592592592,0.8494938097616669,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 1,WVU,echo,6,6,0.5833333333333334,0.21734375000000009,0.9375,False
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 2,all sites,echo,161,33,0.7993600602296255,0.7289037657210937,0.866272083290453,True
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 2,OAUTH,echo,100,5,0.794,0.645906829760646,0.9258021635496884,False
+24_prod_spec_noisemixed,SpecAugment + mixed noise,24,Phase 2,KARDIOZENTRUM,echo,61,28,0.7611241217798594,0.6585443722943723,0.8518742084154236,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 1,all sites,triage,149,74,0.8527117721748594,0.8020616756141272,0.8996232425824047,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 1,WC2023,triage,143,62,0.8569817279494699,0.8031328200958238,0.9055869881573665,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 1,WVU,triage,6,12,0.8611111111111112,0.6460683760683761,1.0,False
+13_prod_hpss_eq,HPSS-EQ,13,Phase 2,all sites,triage,467,1518,0.7706987950447591,0.7459668469775074,0.7953043443402485,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 2,OAUTH,triage,358,1225,0.7846152092121765,0.7576626026328985,0.8110413792738663,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 2,KARDIOZENTRUM,triage,109,293,0.712590412374362,0.6530132373085755,0.7679111089218528,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 1,all sites,echo,54,21,0.6807760141093474,0.5545405138339922,0.7960205685618729,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 1,WC2023,echo,48,15,0.7388888888888889,0.5908813747228382,0.85555879494655,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 1,WVU,echo,6,6,0.3333333333333333,0.0,0.71875,False
+13_prod_hpss_eq,HPSS-EQ,13,Phase 2,all sites,echo,161,33,0.7886316581968756,0.7172315669586752,0.8542699970690929,True
+13_prod_hpss_eq,HPSS-EQ,13,Phase 2,OAUTH,echo,100,5,0.8,0.6634411136249372,0.9322406917067112,False
+13_prod_hpss_eq,HPSS-EQ,13,Phase 2,KARDIOZENTRUM,echo,61,28,0.7254098360655737,0.6169430202559333,0.8218773674242424,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 1,all sites,triage,149,74,0.858244150190459,0.8093338739510932,0.9035656824754118,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 1,WC2023,triage,143,62,0.8649898488608166,0.8134953907858613,0.9132310722062994,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 1,WVU,triage,6,12,0.8472222222222222,0.6105555555555556,1.0,False
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 2,all sites,triage,467,1518,0.7644426764620416,0.7400454226762351,0.7894591586012406,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 2,OAUTH,triage,358,1225,0.7903591380686352,0.7640398491431093,0.8159417797203393,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 2,KARDIOZENTRUM,triage,109,293,0.6451451294736512,0.5811893357254992,0.706604778098211,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 1,all sites,echo,54,21,0.7195767195767195,0.5984741382056837,0.8313228110927,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 1,WC2023,echo,48,15,0.7708333333333334,0.636890522875817,0.8746355685131195,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 1,WVU,echo,6,6,0.3333333333333333,0.0,0.7222222222222222,False
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 2,all sites,echo,161,33,0.7937135328439676,0.7229876685552291,0.8626063199790664,True
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 2,OAUTH,echo,100,5,0.832,0.676442719945121,0.9469628466273241,False
+75_prod_gain_jitter_cspec_ultra_light_noise025,"Gain jitter + cardiac SpecAugment (5, 48) + noise (λ = 0.25)",75,Phase 2,KARDIOZENTRUM,echo,61,28,0.7224824355971897,0.6102997923307254,0.8231003289473683,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 1,all sites,triage,149,74,0.8357518592417921,0.7813435050279104,0.8834916161921521,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 1,WC2023,triage,143,62,0.8458154748477329,0.7921930476443881,0.8958792767725987,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 1,WVU,triage,6,12,0.875,0.6526388888888889,1.0,False
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 2,all sites,triage,467,1518,0.778608165257453,0.7546397966658495,0.8020955114562442,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 2,OAUTH,triage,358,1225,0.80885189830122,0.7834905656058301,0.8341811410290687,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 2,KARDIOZENTRUM,triage,109,293,0.6637442464852679,0.5976213447205385,0.7268432787036219,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 1,all sites,echo,54,21,0.599647266313933,0.4567669172932331,0.7332865612648221,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 1,WC2023,echo,48,15,0.6138888888888889,0.453441765355279,0.7712829583630255,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 1,WVU,echo,6,6,0.4444444444444444,0.07407407407407407,0.8148148148148148,False
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 2,all sites,echo,161,33,0.7654808959156785,0.6920613678911584,0.8367730313183157,True
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 2,OAUTH,echo,100,5,0.772,0.5610294117647059,0.9444444444444444,False
+66_prod_quality_weight_noise100,Quality weighting + noise (λ = 1),66,Phase 2,KARDIOZENTRUM,echo,61,28,0.7154566744730679,0.6123987485362998,0.8155846651781341,True
