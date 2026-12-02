@@ -615,20 +615,13 @@ def main():
     experiments = []
     if args.run_suite:
         experiments = [
-            # Zero-shot baselines
+            # Zero-shot baseline
             {
                 "name": "00_dryrun_audioset_zeroshot",
                 "zero_shot_pretrained": True,
                 "prod_processing": False,
                 "mil": "N/A",
                 "cfg": {},
-            },
-            {
-                "name": "00b_dryrun_audioset_zeroshot_stdpreproc",
-                "zero_shot_pretrained": True,
-                "prod_processing": False,
-                "mil": "N/A",
-                "cfg": {"use_standard_preprocessing": True},
             },
             # Backbone training
             {"name": "01_prod_processing_trainer_frozen",     "prod_processing": True, "mil": "N/A", "focal": False, "fa": 0.6, "fg": 2.0, "cfg": {}, "unfreeze": False},
@@ -3040,35 +3033,9 @@ def run_zero_shot_audioset_baseline(args, exp, pipeline_output_dir=None):
         ),
     )
 
-    use_standard_preprocessing = exp.get("cfg", {}).get(
-        "use_standard_preprocessing", False
+    collator = DataCollatorASTRaw(
+        feature_extractor, data_root, sample_rate=sample_rate, max_length=max_length
     )
-    if use_standard_preprocessing:
-        feature_cfg = FeatureConfig(
-            sample_rate=sample_rate,
-            normalize=not getattr(args, "no_normalize", False),
-            remove_dc=not getattr(args, "no_remove_dc", False),
-            pre_emphasis=getattr(args, "pre_emphasis", 0.97),
-            bandpass_low=getattr(args, "bandpass_low", 20.0),
-            bandpass_high=getattr(args, "bandpass_high", 1200.0),
-            rms_normalize=not getattr(args, "no_rms_normalize", False),
-            rms_target=getattr(args, "rms_target", 0.1),
-            trim_silence=not getattr(args, "no_trim_silence", False),
-            trim_db=getattr(args, "trim_db", -40.0),
-            max_duration_seconds=getattr(args, "max_duration_seconds", 10.0),
-            is_train=False,
-        )
-        collator = DataCollatorAST(
-            feature_extractor=feature_extractor,
-            data_root=data_root,
-            cfg=feature_cfg,
-            max_length=max_length,
-            seed=getattr(args, "seed", 42),
-        )
-    else:
-        collator = DataCollatorASTRaw(
-            feature_extractor, data_root, sample_rate=sample_rate, max_length=max_length
-        )
 
     @torch.no_grad()
     def score_hf_dataset(hf_dataset):
@@ -4129,7 +4096,6 @@ EVAL_PREPROC = dict(sample_rate=16000, normalize=True, remove_dc=True, pre_empha
                     bandpass_high=1200.0, rms_normalize=True, rms_target=0.1, trim_silence=True, trim_db=-40.0,
                     max_duration_seconds=10.0, is_train=False)
 EVAL_STOCK = "00_dryrun_audioset_zeroshot"  # the unmodified AudioSet model ("Heart murmur" logit on raw audio)
-EVAL_UNSUPPORTED = {"00b_dryrun_audioset_zeroshot_stdpreproc"}  # zero-shot variant with other preprocessing
 
 
 _EVAL_FE = {}
@@ -4280,7 +4246,6 @@ def _eval_score(experiment, model_dir, items, data_root, device, batch_size, fp1
 
 EXPERIMENT_LINEUP = {  # experiment: (kaggle_version, weights_sha256 or "", physionet22_val_auroc_T1)
     "00_dryrun_audioset_zeroshot": ("124", "", "0.7743"),
-    "00b_dryrun_audioset_zeroshot_stdpreproc": ("126", "", "0.6614"),
     "01_prod_processing_trainer_frozen": ("120", "6d5db8ab301e5c86b22580d1d45a56f808aef5d9c54c3f503bf977d354832eac", "0.8438"),
     "02_prod_processing_trainer_unfrozen": ("120", "3d65daa31ae64d9e9779b78d4cc0fde7157643fb884e1f76ee1b7a181f6e85f7", "0.9635"),
     "03_prod_processing_trainer_progressive": ("120", "466c234f3c3658f7bd998a44cd5311574c302b903690537674c3d66d07efaf11", "0.8664"),
@@ -4559,7 +4524,7 @@ def run_phases_eval(args, output_dir):
     nw = min(2, int(getattr(args, "num_workers", 0) or 0)) if device == "cuda" else 0
     budget = float(getattr(args, "eval_time_budget_hours", 0) or 0) * 3600
     skip_stock = bool(getattr(args, "eval_skip_stock", False))
-    todo = [n for n in names if n not in EVAL_UNSUPPORTED and not (skip_stock and n == EVAL_STOCK)
+    todo = [n for n in names if not (skip_stock and n == EVAL_STOCK)
             and (n == EVAL_STOCK or _eval_resolve_weights(roots, n))]
     print(f"{len(todo)} of {len(names)} experiments have weights here", flush=True)
     if not todo:
